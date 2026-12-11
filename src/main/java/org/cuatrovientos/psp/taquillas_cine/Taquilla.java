@@ -1,10 +1,12 @@
 package org.cuatrovientos.psp.taquillas_cine;
 
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.concurrent.Semaphore;
 
 public class Taquilla extends Thread{
 	
+		private static final Random rnd= new Random();
 		private ArrayList<Cliente> clientes;
 		private Semaphore semaforo;
 		private Cine cine;
@@ -16,4 +18,7 @@ public class Taquilla extends Thread{
 			
 		}
 		
+		private int calcularTiempoEsperaVenta() {
+			return rnd.nextInt(Config.TIEMPO_CUESTA_VENDER_ENTRADA_MINIMO,Config.TIEMPO_CUESTA_VENDER_ENTRADA_MAXIMO+1);
+		}
 }
