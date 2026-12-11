@@ -10,6 +10,6 @@ public class Config {
 	public static final int TIEMPO_MINUTO =60*DURACION_SEGUNDO;
 	public static final int CLIENTES_POR_MINUTO_MAXIMO =15;
 	public static final int NUMERO_TAQUILLAS =2;
-	public static final int TIEMPO_APERTURA_ANTES= 30*60*DURACION_SEGUNDO;
+	public static final int DURACION_VENTA = 30*60*DURACION_SEGUNDO;
 
 }
