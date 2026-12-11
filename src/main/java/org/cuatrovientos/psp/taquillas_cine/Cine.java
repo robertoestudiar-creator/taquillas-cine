@@ -33,12 +33,16 @@ public class Cine {
 	
 	public synchronized void esperarFin() {
 		try {
-			if(hayAsientos()) { //Esto es solo por si se ponen muy pocos asientos y tiempos de espera muy pequeños, como norma general nunca deberia saltar
+			if(hayAsientos()) { //Esto es solo por si se ponen muy pocos asientos y tiempos de espera muy pequeños, como norma general no deberia saltar				
 				wait(Config.DURACION_VENTA);
 			}
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
+	}
+	
+	public synchronized int getNumeroClientes() {
+		return clientesDentro.size();
 	}
 
 
