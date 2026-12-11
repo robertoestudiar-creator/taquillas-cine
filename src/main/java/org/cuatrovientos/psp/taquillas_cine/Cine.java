@@ -29,7 +29,14 @@ public class Cine {
 			notify();
 		}
 		return true;
-		
+	}
+	
+	public synchronized void esperarFin() {
+		try {
+			wait(Config.DURACION_VENTA);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
 	}
 
 
