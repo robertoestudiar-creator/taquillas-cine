@@ -20,6 +20,17 @@ public class Cine {
 		return clientesDentro.size()<cantidadAsientos;
 	}
 	
+	public synchronized boolean añadirCliente(Cliente c) {
+		if(!hayAsientos()) {
+			return false;
+		}
+		clientesDentro.add(c);
+		if(!hayAsientos()) {
+			notify();
+		}
+		return true;
+		
+	}
 
 
 }
