@@ -9,14 +9,17 @@ public class Cine {
 	private int cantidadAsientos;
 	private ArrayList<Cliente> clientesDentro;
 	
-	public Cine(String nombre,String pelicula,ArrayList<Cliente> clientesDentro) {
+	public Cine(String nombre,String pelicula,ArrayList<Cliente> clientesDentro,int cantidadAsientos) {
 		this.nombre=nombre;
 		this.pelicula=pelicula;
 		this.clientesDentro=clientesDentro;
+		this.cantidadAsientos=cantidadAsientos;
 	}
 	
 	private boolean hayAsientos() {
-		return cantidadAsientos==clientesDentro.size();
+		return clientesDentro.size()<cantidadAsientos;
 	}
+	
+
 
 }
