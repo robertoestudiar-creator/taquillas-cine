@@ -18,6 +18,20 @@ public class Taquilla extends Thread{
 			
 		}
 		
+		@Override
+		public void run() {
+			try {
+				while (true) {
+					Cliente cliente = sacarCliente();
+					esperar();
+					if (cliente != null) {
+						cine.añadirCliente(cliente);
+					}
+				}
+			} catch (InterruptedException e) {
+			}
+		}
+
 		private int calcularTiempoEsperaVenta() {
 			return rnd.nextInt(Config.TIEMPO_CUESTA_VENDER_ENTRADA_MINIMO,Config.TIEMPO_CUESTA_VENDER_ENTRADA_MAXIMO+1);
 		}
