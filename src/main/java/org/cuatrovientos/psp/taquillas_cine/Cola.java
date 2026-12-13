@@ -14,4 +14,8 @@ public class Cola {
 	public boolean hayHueco() {
 		return clientes.size() < capacidad;
 	}
+
+	public boolean estaVacia() {
+		return clientes.isEmpty();
+	}
 }
