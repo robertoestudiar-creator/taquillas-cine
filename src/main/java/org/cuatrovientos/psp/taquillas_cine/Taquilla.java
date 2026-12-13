@@ -22,6 +22,10 @@ public class Taquilla extends Thread{
 			return rnd.nextInt(Config.TIEMPO_CUESTA_VENDER_ENTRADA_MINIMO,Config.TIEMPO_CUESTA_VENDER_ENTRADA_MAXIMO+1);
 		}
 
+		private void esperar() throws InterruptedException {
+			sleep(calcularTiempoEsperaVenta());
+		}
+
 		private Cliente sacarCliente() throws InterruptedException {
 			semaforo.acquire();
 			try {
