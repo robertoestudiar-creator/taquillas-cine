@@ -9,6 +9,7 @@ public class GeneradorClientes extends Thread {
 	private static final Random rnd = new Random();
 	private ArrayList<Cliente> clientes;
 	private Semaphore semaforo;
+	private int numeroProximoCliente = 1;
 
 	public GeneradorClientes(ArrayList<Cliente> clientes, Semaphore semaforo) {
 		this.clientes = clientes;
@@ -17,6 +18,15 @@ public class GeneradorClientes extends Thread {
 
 	private int calcularTiempoEsperaLlegada() {
 		return Config.TIEMPO_MINUTO / rnd.nextInt(Config.CLIENTES_POR_MINUTO_MINIMO, Config.CLIENTES_POR_MINUTO_MAXIMO + 1);
+	}
+
+	private void encolarCliente() throws InterruptedException {
+		semaforo.acquire();
+		try {
+			clientes.add(new Cliente(numeroProximoCliente++));
+		} finally {
+			semaforo.release();
+		}
 	}
 
 }
