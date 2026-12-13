@@ -51,6 +51,13 @@ public class GeneradorClientes extends Thread {
 	}
 
 
+	private void meterEnColaMasCorta() {
+		Cola cola = elegirCola();
+		if (cola.hayHueco()) {
+			cola.meter(new Cliente());
+		}
+	}
+
 	private Cola elegirCola() {
 		Cola elegida = colas.get(0);
 		for (Cola cola : colas) {
