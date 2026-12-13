@@ -25,11 +25,7 @@ public class Main {
 		ArrayList<Taquilla> taquillas = crearTaquillas(clientes, semaforo, cine);
 		mostrarCine(cine);
 		try {
-			long inicio = System.currentTimeMillis();
-			empezarVenta(taquillas, generador);
-			cine.esperarFin();
-			long tiempoVentaMs = System.currentTimeMillis() - inicio;
-			terminarVenta(taquillas, generador);
+			long tiempoVentaMs = realizarVenta(cine, taquillas, generador);
 			mostrarResultados(cine, generador, tiempoVentaMs);
 		} catch (InterruptedException e) {
 		}
@@ -46,6 +42,15 @@ public class Main {
 			taquillas.add(new Taquilla(clientes, semaforo, cine));
 		}
 		return taquillas;
+	}
+
+	private static long realizarVenta(Cine cine, ArrayList<Taquilla> taquillas, GeneradorClientes generador) throws InterruptedException {
+		long inicio = System.currentTimeMillis();
+		empezarVenta(taquillas, generador);
+		cine.esperarFin();
+		long tiempoVentaMs = System.currentTimeMillis() - inicio;
+		terminarVenta(taquillas, generador);
+		return tiempoVentaMs;
 	}
 
 	private static void empezarVenta(ArrayList<Taquilla> taquillas, GeneradorClientes generador) {
