@@ -33,10 +33,14 @@ public class Cine {
 			return false;
 		}
 		clientesDentro.add(c);
+		avisarSiEstaLleno();
+		return true;
+	}
+
+	private void avisarSiEstaLleno() {
 		if(!hayAsientos()) {
 			notify();
 		}
-		return true;
 	}
 	
 	public synchronized void esperarFin() {
