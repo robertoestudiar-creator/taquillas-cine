@@ -1,8 +1,8 @@
 # Taquillas de cine
 
-Simulación en Java de la venta de entradas de un cine sin venta por Internet. Las taquillas abren 30 minutos antes de la película, los clientes van llegando a una única cola y cada taquilla les vende la entrada de uno en uno. Sirve para saber cuántas taquillas hacen falta.
+Simulación en Java de la venta de entradas de un cine sin venta por Internet. Las taquillas abren 30 minutos antes de la película, los clientes van llegando a varias colas de tamaño limitado y cada taquilla les vende la entrada de uno en uno. Sirve para saber cuántas taquillas hacen falta.
 
-Cada taquilla y el generador de clientes son hilos. La cola se protege con un semáforo y el aviso de cine lleno se hace con `wait` y `notify`.
+Cada taquilla y el generador de clientes son hilos. Las colas se protegen con un semáforo y el aviso de cine lleno se hace con `wait` y `notify`.
 
 Al terminar muestra:
 
@@ -42,6 +42,8 @@ Todo está en `Config.java`. Después de cambiar algo hay que volver a compilar.
 |---|---|---|
 | `DURACION_SEGUNDO` | 100 | Milisegundos reales que dura un segundo simulado |
 | `ASIENTOS` | 200 | Capacidad del cine |
+| `NUMERO_COLAS` | 4 | Colas para esperar |
+| `CAPACIDAD_COLA` | 10 | Personas que caben en cada cola |
 | `NUMERO_TAQUILLAS` | 2 | Taquillas abiertas |
 | `TIEMPO_CUESTA_VENDER_ENTRADA_MINIMO` | 20 s | Venta más rápida |
 | `TIEMPO_CUESTA_VENDER_ENTRADA_MAXIMO` | 30 s | Venta más lenta |
@@ -56,8 +58,9 @@ Todo está en `Config.java`. Después de cambiar algo hay que volver a compilar.
 |---|---|
 | `Main` | Crea los objetos, arranca y para los hilos y muestra los resultados |
 | `Cine` | Guarda quién ha entrado y avisa cuando se llena |
-| `Taquilla` | Hilo que saca un cliente de la cola y le vende la entrada |
-| `GeneradorClientes` | Hilo que mete clientes en la cola |
+| `Taquilla` | Hilo que saca un cliente de la cola más larga y le vende la entrada |
+| `GeneradorClientes` | Hilo que mete clientes en la cola más corta. Si todas están llenas, se van |
+| `Cola` | Una cola con capacidad limitada |
 | `Cliente` | Cada persona de la cola |
 | `Config` | Parámetros de la simulación |
 
