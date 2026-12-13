@@ -20,6 +20,14 @@ public class GeneradorClientes extends Thread {
 		return Config.TIEMPO_MINUTO / rnd.nextInt(Config.CLIENTES_POR_MINUTO_MINIMO, Config.CLIENTES_POR_MINUTO_MAXIMO + 1);
 	}
 
+	private void esperar() {
+		try {
+			sleep(calcularTiempoEsperaLlegada());
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+		}
+	}
+
 	private void encolarCliente() throws InterruptedException {
 		semaforo.acquire();
 		try {
