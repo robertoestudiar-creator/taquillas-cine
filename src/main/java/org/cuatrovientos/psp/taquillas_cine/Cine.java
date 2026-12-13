@@ -37,7 +37,6 @@ public class Cine {
 				wait(Config.DURACION_VENTA);
 			}
 		} catch (InterruptedException e) {
-			e.printStackTrace();
 		}
 	}
 	

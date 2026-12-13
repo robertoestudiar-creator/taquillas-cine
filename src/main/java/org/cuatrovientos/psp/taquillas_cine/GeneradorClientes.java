@@ -16,16 +16,23 @@ public class GeneradorClientes extends Thread {
 		this.semaforo = semaforo;
 	}
 
+	@Override
+	public void run() {
+		try {
+			while (true) {
+				esperar();
+				encolarCliente();
+			}
+		} catch (InterruptedException e) {
+		}
+	}
+
 	private int calcularTiempoEsperaLlegada() {
 		return Config.TIEMPO_MINUTO / rnd.nextInt(Config.CLIENTES_POR_MINUTO_MINIMO, Config.CLIENTES_POR_MINUTO_MAXIMO + 1);
 	}
 
-	private void esperar() {
-		try {
-			sleep(calcularTiempoEsperaLlegada());
-		} catch (InterruptedException e) {
-			Thread.currentThread().interrupt();
-		}
+	private void esperar() throws InterruptedException {
+		sleep(calcularTiempoEsperaLlegada());
 	}
 
 	private void encolarCliente() throws InterruptedException {
