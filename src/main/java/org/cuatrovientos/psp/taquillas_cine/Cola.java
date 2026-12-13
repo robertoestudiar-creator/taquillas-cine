@@ -10,4 +10,8 @@ public class Cola {
 	public Cola(int capacidad) {
 		this.capacidad = capacidad;
 	}
+
+	public boolean hayHueco() {
+		return clientes.size() < capacidad;
+	}
 }
