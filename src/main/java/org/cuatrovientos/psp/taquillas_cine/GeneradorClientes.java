@@ -27,6 +27,10 @@ public class GeneradorClientes extends Thread {
 		}
 	}
 
+	public int getNumeroClientesLlegados() {
+		return numeroProximoCliente - 1;
+	}
+
 	private int calcularTiempoEsperaLlegada() {
 		return Config.TIEMPO_MINUTO / rnd.nextInt(Config.CLIENTES_POR_MINUTO_MINIMO, Config.CLIENTES_POR_MINUTO_MAXIMO + 1);
 	}
