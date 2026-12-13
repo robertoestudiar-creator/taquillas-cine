@@ -9,6 +9,7 @@ public class Taquilla extends Thread{
 	private static final Random rnd= new Random();
 	private ArrayList<Cliente> clientes;
 	private Semaphore semaforo;
+	private ArrayList<Cola> colas;
 	private Cine cine;
 	
 	public Taquilla(ArrayList<Cliente> clientes,Semaphore semaforo,Cine cine) {
@@ -54,5 +55,15 @@ public class Taquilla extends Thread{
 		} finally {
 			semaforo.release();
 		}
+	}
+
+	private Cola elegirCola() {
+		Cola elegida = colas.get(0);
+		for (Cola cola : colas) {
+			if (cola.getNumeroClientes() > elegida.getNumeroClientes()) {
+				elegida = cola;
+			}
+		}
+		return elegida;
 	}
 }
