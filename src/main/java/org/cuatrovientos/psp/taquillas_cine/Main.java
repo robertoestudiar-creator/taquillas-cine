@@ -8,6 +8,8 @@ public class Main {
 	private static final String NOMBRE_CINE = "Cine";
 	private static final String PELICULA = "Película";
 
+	private static final String TEXTO_CINE = "Cine: ";
+	private static final String TEXTO_PELICULA = "Película: ";
 	private static final String TEXTO_VIERON_PELICULA = "Vieron la película: ";
 	private static final String TEXTO_SIN_ENTRADA = "Sin entrada: ";
 	private static final String TEXTO_TIEMPO_VENTA = "Tiempo de venta: ";
@@ -21,6 +23,7 @@ public class Main {
 		Cine cine = new Cine(NOMBRE_CINE, PELICULA, clientesDentro, Config.ASIENTOS);
 		GeneradorClientes generador = new GeneradorClientes(clientes, semaforo);
 		ArrayList<Taquilla> taquillas = crearTaquillas(clientes, semaforo, cine);
+		mostrarCine(cine);
 		try {
 			long inicio = System.currentTimeMillis();
 			empezarVenta(taquillas, generador);
@@ -30,6 +33,11 @@ public class Main {
 			mostrarResultados(cine, generador, tiempoVentaMs);
 		} catch (InterruptedException e) {
 		}
+	}
+
+	private static void mostrarCine(Cine cine) {
+		System.out.println(TEXTO_CINE + cine.getNombre());
+		System.out.println(TEXTO_PELICULA + cine.getPelicula());
 	}
 
 	private static ArrayList<Taquilla> crearTaquillas(ArrayList<Cliente> clientes, Semaphore semaforo, Cine cine) {

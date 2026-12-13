@@ -16,6 +16,14 @@ public class Cine {
 		this.cantidadAsientos=cantidadAsientos;
 	}
 	
+	public String getNombre() {
+		return nombre;
+	}
+	
+	public String getPelicula() {
+		return pelicula;
+	}
+	
 	private boolean hayAsientos() {
 		return clientesDentro.size()<cantidadAsientos;
 	}
