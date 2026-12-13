@@ -24,11 +24,15 @@ public class Taquilla extends Thread{
 			while (true) {
 				Cliente cliente = sacarCliente();
 				esperar();
-				if (cliente != null) {
-					cine.añadirCliente(cliente);
-				}
+				meterEnCine(cliente);
 			}
 		} catch (InterruptedException e) {
+		}
+	}
+
+	private void meterEnCine(Cliente cliente) {
+		if (cliente != null) {
+			cine.añadirCliente(cliente);
 		}
 	}
 
