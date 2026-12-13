@@ -9,6 +9,7 @@ public class GeneradorClientes extends Thread {
 	private static final Random rnd = new Random();
 	private ArrayList<Cliente> clientes;
 	private Semaphore semaforo;
+	private ArrayList<Cola> colas;
 	private int numeroProximoCliente = 1;
 
 	public GeneradorClientes(ArrayList<Cliente> clientes, Semaphore semaforo) {
@@ -49,4 +50,14 @@ public class GeneradorClientes extends Thread {
 		}
 	}
 
+
+	private Cola elegirCola() {
+		Cola elegida = colas.get(0);
+		for (Cola cola : colas) {
+			if (cola.getNumeroClientes() < elegida.getNumeroClientes()) {
+				elegida = cola;
+			}
+		}
+		return elegida;
+	}
 }
