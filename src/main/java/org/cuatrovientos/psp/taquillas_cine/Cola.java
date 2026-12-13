@@ -1,0 +1,13 @@
+package org.cuatrovientos.psp.taquillas_cine;
+
+import java.util.ArrayList;
+
+public class Cola {
+
+	private ArrayList<Cliente> clientes = new ArrayList<>();
+	private int capacidad;
+
+	public Cola(int capacidad) {
+		this.capacidad = capacidad;
+	}
+}
