@@ -17,13 +17,12 @@ public class Main {
 	private static final String TEXTO_SEGUNDOS = " s";
 
 	public static void main(String[] args) {
-		ArrayList<Cliente> clientes = new ArrayList<>();
 		ArrayList<Cliente> clientesDentro = new ArrayList<>();
 		ArrayList<Cola> colas = crearColas();
 		Semaphore semaforo = new Semaphore(1);
 		Cine cine = new Cine(NOMBRE_CINE, PELICULA, clientesDentro, Config.ASIENTOS);
 		GeneradorClientes generador = new GeneradorClientes(colas, semaforo);
-		ArrayList<Taquilla> taquillas = crearTaquillas(clientes, semaforo, cine);
+		ArrayList<Taquilla> taquillas = crearTaquillas(colas, semaforo, cine);
 		mostrarCine(cine);
 		try {
 			long tiempoVentaMs = realizarVenta(cine, taquillas, generador);
@@ -45,10 +44,10 @@ public class Main {
 		return colas;
 	}
 
-	private static ArrayList<Taquilla> crearTaquillas(ArrayList<Cliente> clientes, Semaphore semaforo, Cine cine) {
+	private static ArrayList<Taquilla> crearTaquillas(ArrayList<Cola> colas, Semaphore semaforo, Cine cine) {
 		ArrayList<Taquilla> taquillas = new ArrayList<>();
 		for (int i = 0; i < Config.NUMERO_TAQUILLAS; i++) {
-			taquillas.add(new Taquilla(clientes, semaforo, cine));
+			taquillas.add(new Taquilla(colas, semaforo, cine));
 		}
 		return taquillas;
 	}

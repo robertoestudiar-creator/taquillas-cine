@@ -7,13 +7,12 @@ import java.util.concurrent.Semaphore;
 public class Taquilla extends Thread{
 	
 	private static final Random rnd= new Random();
-	private ArrayList<Cliente> clientes;
 	private Semaphore semaforo;
 	private ArrayList<Cola> colas;
 	private Cine cine;
 	
-	public Taquilla(ArrayList<Cliente> clientes,Semaphore semaforo,Cine cine) {
-		this.clientes= clientes;
+	public Taquilla(ArrayList<Cola> colas,Semaphore semaforo,Cine cine) {
+		this.colas=colas;
 		this.semaforo=semaforo;
 		this.cine=cine;
 		
@@ -48,10 +47,9 @@ public class Taquilla extends Thread{
 	private Cliente sacarCliente() throws InterruptedException {
 		semaforo.acquire();
 		try {
-			if(clientes.isEmpty()) return null;
-			Cliente cliente = clientes.get(0);
-			clientes.remove(0);
-			return cliente;
+			Cola cola = elegirCola();
+			if(cola.estaVacia()) return null;
+			return cola.sacar();
 		} finally {
 			semaforo.release();
 		}
