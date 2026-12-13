@@ -25,4 +25,15 @@ public class Main {
 		}
 	}
 
+	private static void terminarVenta(ArrayList<Taquilla> taquillas, GeneradorClientes generador) throws InterruptedException {
+		generador.interrupt();
+		for (Taquilla taquilla : taquillas) {
+			taquilla.interrupt();
+		}
+		generador.join();
+		for (Taquilla taquilla : taquillas) {
+			taquilla.join();
+		}
+	}
+
 }
