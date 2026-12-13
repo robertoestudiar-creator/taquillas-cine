@@ -36,6 +36,14 @@ public class Main {
 		System.out.println(TEXTO_PELICULA + cine.getPelicula());
 	}
 
+	private static ArrayList<Cola> crearColas() {
+		ArrayList<Cola> colas = new ArrayList<>();
+		for (int i = 0; i < Config.NUMERO_COLAS; i++) {
+			colas.add(new Cola(Config.CAPACIDAD_COLA));
+		}
+		return colas;
+	}
+
 	private static ArrayList<Taquilla> crearTaquillas(ArrayList<Cliente> clientes, Semaphore semaforo, Cine cine) {
 		ArrayList<Taquilla> taquillas = new ArrayList<>();
 		for (int i = 0; i < Config.NUMERO_TAQUILLAS; i++) {
