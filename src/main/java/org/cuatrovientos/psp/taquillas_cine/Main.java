@@ -61,13 +61,17 @@ public class Main {
 
 	private static void terminarVenta(ArrayList<Taquilla> taquillas, GeneradorClientes generador) throws InterruptedException {
 		terminarGenerador(generador);
-		interrumpirTaquillas(taquillas);
-		esperarTaquillas(taquillas);
+		terminarTaquillas(taquillas);
 	}
 
 	private static void terminarGenerador(GeneradorClientes generador) throws InterruptedException {
 		generador.interrupt();
 		generador.join();
+	}
+
+	private static void terminarTaquillas(ArrayList<Taquilla> taquillas) throws InterruptedException {
+		interrumpirTaquillas(taquillas);
+		esperarTaquillas(taquillas);
 	}
 
 	private static void interrumpirTaquillas(ArrayList<Taquilla> taquillas) {
