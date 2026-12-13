@@ -5,6 +5,9 @@ import java.util.concurrent.Semaphore;
 
 public class Main {
 
+	private static final String NOMBRE_CINE = "Cine";
+	private static final String PELICULA = "Película";
+
 	private static final String TEXTO_VIERON_PELICULA = "Vieron la película: ";
 	private static final String TEXTO_SIN_ENTRADA = "Sin entrada: ";
 	private static final String TEXTO_TIEMPO_VENTA = "Tiempo de venta: ";
@@ -12,8 +15,21 @@ public class Main {
 	private static final String TEXTO_SEGUNDOS = " s";
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-
+		ArrayList<Cliente> clientes = new ArrayList<>();
+		ArrayList<Cliente> clientesDentro = new ArrayList<>();
+		Semaphore semaforo = new Semaphore(1);
+		Cine cine = new Cine(NOMBRE_CINE, PELICULA, clientesDentro, Config.ASIENTOS);
+		GeneradorClientes generador = new GeneradorClientes(clientes, semaforo);
+		ArrayList<Taquilla> taquillas = crearTaquillas(clientes, semaforo, cine);
+		try {
+			long inicio = System.currentTimeMillis();
+			empezarVenta(taquillas, generador);
+			cine.esperarFin();
+			long tiempoVentaMs = System.currentTimeMillis() - inicio;
+			terminarVenta(taquillas, generador);
+			mostrarResultados(cine, generador, tiempoVentaMs);
+		} catch (InterruptedException e) {
+		}
 	}
 
 	private static ArrayList<Taquilla> crearTaquillas(ArrayList<Cliente> clientes, Semaphore semaforo, Cine cine) {
