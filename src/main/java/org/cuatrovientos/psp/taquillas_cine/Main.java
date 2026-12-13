@@ -18,4 +18,11 @@ public class Main {
 		return taquillas;
 	}
 
+	private static void empezarVenta(ArrayList<Taquilla> taquillas, GeneradorClientes generador) {
+		generador.start();
+		for (Taquilla taquilla : taquillas) {
+			taquilla.start();
+		}
+	}
+
 }
