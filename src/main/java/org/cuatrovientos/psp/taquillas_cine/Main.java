@@ -50,6 +50,10 @@ public class Main {
 
 	private static void empezarVenta(ArrayList<Taquilla> taquillas, GeneradorClientes generador) {
 		generador.start();
+		empezarTaquillas(taquillas);
+	}
+
+	private static void empezarTaquillas(ArrayList<Taquilla> taquillas) {
 		for (Taquilla taquilla : taquillas) {
 			taquilla.start();
 		}
