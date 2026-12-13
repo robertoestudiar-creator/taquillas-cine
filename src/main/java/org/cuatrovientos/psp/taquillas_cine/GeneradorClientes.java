@@ -42,7 +42,8 @@ public class GeneradorClientes extends Thread {
 	private void encolarCliente() throws InterruptedException {
 		semaforo.acquire();
 		try {
-			clientes.add(new Cliente(numeroProximoCliente++));
+			clientes.add(new Cliente());
+			numeroProximoCliente++;
 		} finally {
 			semaforo.release();
 		}
