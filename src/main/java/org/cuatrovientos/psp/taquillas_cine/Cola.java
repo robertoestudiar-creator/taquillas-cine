@@ -18,4 +18,8 @@ public class Cola {
 	public boolean estaVacia() {
 		return clientes.isEmpty();
 	}
+
+	public int getNumeroClientes() {
+		return clientes.size();
+	}
 }
