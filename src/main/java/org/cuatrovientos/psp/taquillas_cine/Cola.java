@@ -26,4 +26,10 @@ public class Cola {
 	public void meter(Cliente cliente) {
 		clientes.add(cliente);
 	}
+
+	public Cliente sacar() {
+		Cliente cliente = clientes.get(0);
+		clientes.remove(0);
+		return cliente;
+	}
 }
