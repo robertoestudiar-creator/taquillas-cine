@@ -7,13 +7,12 @@ import java.util.concurrent.Semaphore;
 public class GeneradorClientes extends Thread {
 
 	private static final Random rnd = new Random();
-	private ArrayList<Cliente> clientes;
 	private Semaphore semaforo;
 	private ArrayList<Cola> colas;
 	private int numeroProximoCliente = 1;
 
-	public GeneradorClientes(ArrayList<Cliente> clientes, Semaphore semaforo) {
-		this.clientes = clientes;
+	public GeneradorClientes(ArrayList<Cola> colas, Semaphore semaforo) {
+		this.colas = colas;
 		this.semaforo = semaforo;
 	}
 
@@ -43,7 +42,7 @@ public class GeneradorClientes extends Thread {
 	private void encolarCliente() throws InterruptedException {
 		semaforo.acquire();
 		try {
-			clientes.add(new Cliente());
+			meterEnColaMasCorta();
 			numeroProximoCliente++;
 		} finally {
 			semaforo.release();

@@ -19,9 +19,10 @@ public class Main {
 	public static void main(String[] args) {
 		ArrayList<Cliente> clientes = new ArrayList<>();
 		ArrayList<Cliente> clientesDentro = new ArrayList<>();
+		ArrayList<Cola> colas = crearColas();
 		Semaphore semaforo = new Semaphore(1);
 		Cine cine = new Cine(NOMBRE_CINE, PELICULA, clientesDentro, Config.ASIENTOS);
-		GeneradorClientes generador = new GeneradorClientes(clientes, semaforo);
+		GeneradorClientes generador = new GeneradorClientes(colas, semaforo);
 		ArrayList<Taquilla> taquillas = crearTaquillas(clientes, semaforo, cine);
 		mostrarCine(cine);
 		try {
