@@ -22,4 +22,8 @@ public class Cola {
 	public int getNumeroClientes() {
 		return clientes.size();
 	}
+
+	public void meter(Cliente cliente) {
+		clientes.add(cliente);
+	}
 }
